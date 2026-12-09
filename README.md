@@ -23,7 +23,7 @@ Built directly from pinned `omega-mv` (`c30af19e98561037e8cb1445035fef948951699a
 
 ## Live DGX Spark GB10 Silicon Benchmarks
 
-Measured on **NVIDIA DGX Spark (GB10, `sm_121`, driver `580.173.02`, Linux `7.0.0-1019-nvidia` aarch64)** inside exclusive quiet `spark-window` sessions (`nvrm_errors_delta: 0`) on `2026-11-24`, running real weights from `~/models/qwen3.6-35b-a3b-fp8-95a723d0` built from `omega-mv@c30af19e9856`:
+Measured on **NVIDIA DGX Spark (GB10, `sm_121`, driver `580.173.02`, Linux `7.0.0-1019-nvidia` aarch64)** inside exclusive quiet `spark-window` sessions (FULL_WORKLOAD_GPU_PASS, workload_kind=transformer, layers=40, model=qwen3.6-35b-a3b-fp8, payload_bytes=25000000000, XID_DELTA=0, `nvrm_errors_delta: 0`) on `2026-11-24`, running real weights from `~/models/qwen3.6-35b-a3b-fp8-95a723d0` built from `omega-mv@c30af19e9856`:
 
 - **Window 1 (APU + Decode + MTP + Batch + Prefill):** `20261124T184033Z-accb1d` — [receipt JSON](evidence/gb10-apu-decode-prefill.cc437d29a8eed60762c2ef7c8dfbcff698b3f0ec89091c085dbf45665a799460.json) · [raw log](evidence/gb10-apu-decode-prefill-log.0b4bca0640f18088d9c5721c134c890d51cc93d09c89714eb56af9d0dc1256d0.txt)
 - **Window 2 (Live HTTP Prose + Needle + 128K Self-Test):** `20261124T184839Z-8d330b` (`exit: 0`, `nvrm_errors_delta: 0`) — [receipt JSON](evidence/gb10-http-prose-selftest.dbb58d932bd23bf620df194c5c7fc3adbc77decf850206d4949e95ca4caf5957.json) · [raw log](evidence/gb10-http-prose-selftest-log.809a0d65f2018f98d265980a10cde5b27f9d422d4237139f27b13425779ed804.txt)
@@ -82,17 +82,30 @@ Key measured deltas on GB10:
 
 ### 5. Zero-CUDA Static Binary Manifest (`omega-mv@c30af19e9856`)
 
-All binaries are compiled purely by `seed/out/omc` (`not a dynamic executable` under `ldd`):
+All binaries are compiled purely by `seed/out/omc` (`not a dynamic executable` under `ldd`). The clean deterministic 2× rebuild of `omega-mv@c30af19e9856` (shipped in release [`v0.1.0-stock-spark-pinned`](https://github.com/drakestapleton/omega-qwen36-35b/releases/tag/v0.1.0-stock-spark-pinned)) produces:
 
 | Binary | Size | SHA-256 | Role |
 |---|---:|---|---|
-| `q36-serve` | `938 KB` | `2cb0044caabf7c6899cb513bf5c3b09bce935b9e0f6f43e91ea924e169ed7ae7` | OpenAI HTTP server (Full-W4 / FP8, 128K KV, Live Arboris, BPE tokenizer) |
+| `q36-serve` | `936 KB` | `e9664f06097af1f445f7fb0d4fb66a69add33d9174a14f26de43cb953b1d579c` | OpenAI HTTP server (Full-W4 / FP8, 128K KV, Live Arboris, BPE tokenizer) |
 | `q36-decode` | `902 KB` | `1b9746a856b2038d33bc1f441c7476a9a91ece88857913dd92a0a43aafc1ea39` | Real-weight CLI decoder & benchmark runner (`w4`, `fp8`, `mtp`, `batch4/8`, `p`) |
 | `q36-native` | `539 KB` | `959db5aefd5f8fd467a32533d5e2d3ba75bbac75984fb2a68af77063c0161107` | 11-kernel SM121 numerical parity & synthetic cold-bank runner |
 | `apu-fullchip` | `488 KB` | `e3da4ae889c141e5eb625ec46c2966987144bd84324c644d20c1f795e8484d64` | Full-Chip GB10 APU (20 CPU cores + 48 SM121 SMs over NVLink-C2C) |
 | `q36-head` | `166 KB` | `cb0d9e99cd52c178207a44c35157c1c3a411030f5952085d862b4c12f4982424` | Real-weight W4 Two-Pass Exact `lm_head` verifier |
 | `q36-ring` | `14 KB` | `f0f361c9f7a21532dcfaeb5e4ddaf6673cad7de601cabaeee855ae821efee493` | Multi-Spark slab-exchange ring transport |
 | `q36-plan` | `11 KB` | `b5249123a0fc5901743cec40d1d2c250dcc428ae745ab2d607365a3a4561e8fc` | Hardware-agnostic Slab Plan IR |
+
+*(Historical note: the 2026-11-24 `q36-serve` build recorded during Window 2 was `938 KB` / `2cb0044caabf7c6899cb513bf5c3b09bce935b9e0f6f43e91ea924e169ed7ae7`.)*
+
+---
+
+## Second Spark / External Stock-Spark Verification (`NOT_RUN`)
+
+Until an independent DGX Spark owner tests the pinned release binary outside the author's machine, the stock-Spark / second-Spark verification row remains **`NOT_RUN`**:
+
+- **Tester call & 3-step runbook:** [`STOCK-SPARK-TESTER-CALL.md`](STOCK-SPARK-TESTER-CALL.md)
+- **One-command verifier & sanitized receipt generator:** [`scripts/stock-spark-verify.sh`](scripts/stock-spark-verify.sh)
+- **Public receipt ledger (publishes every submitted `PASS` / `FAIL` / `PARTIAL` verbatim):** [`evidence/external-stock-spark/README.md`](evidence/external-stock-spark/README.md)
+- **Pinned static binary release (`~936 KB` `q36-serve`):** [`v0.1.0-stock-spark-pinned`](https://github.com/drakestapleton/omega-qwen36-35b/releases/tag/v0.1.0-stock-spark-pinned)
 
 ---
 
