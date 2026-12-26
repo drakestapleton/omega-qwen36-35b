@@ -143,4 +143,4 @@ spark-window run spark-receipt omega-qwen36-35b-bench -- sh scripts/bench.sh
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+MIT License. See [LICENSE](LICENSE).

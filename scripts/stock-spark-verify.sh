@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# SPDX-License-Identifier: MIT
 # External Stock DGX Spark Verification & Receipt Generator for omega-qwen36-35b.
 # Runs on any stock DGX Spark (NVIDIA open kernel modules + signed GSP firmware)
 # without spark-window or custom kernel patches, and writes a sanitized receipt.

@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Reproducible DGX Spark GB10 benchmark suite for Qwen 3.6 35B-A3B + Full-Chip APU.
 # Must be run on DGX Spark inside an exclusive quiet spark-window:
 #   WID=$(spark-window open omega-qwen36-35b-bench --lease 15 --gb10 exclusive --quiet exclusive --wait | tail -n 1)

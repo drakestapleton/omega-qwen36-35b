@@ -1,5 +1,5 @@
 #!/bin/sh
-# SPDX-License-Identifier: Apache-2.0
+# SPDX-License-Identifier: MIT
 # Launch the pure seeded-Omega Zero-CUDA Qwen 3.6 35B-A3B OpenAI-compatible HTTP server.
 # Defaults: Full-W4 + Live Arboris + 128K context window (pass --fp8 for Exact FP8, --mtp for Native MTP).
 set -eu
