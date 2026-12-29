@@ -33,7 +33,7 @@ Expected pinned `q36-serve` SHA-256 (`omega-mv@c30af19e98561037e8cb1445035fef948
 ### 2. Clone the verifier script and run it against your local 35B FP8 weights
 
 ```sh
-git clone https://interplane.io/drakestapleton/omega-qwen36-35b.git
+git clone https://github.com/drakestapleton/omega-qwen36-35b.git
 cd omega-qwen36-35b
 
 sh scripts/stock-spark-verify.sh \

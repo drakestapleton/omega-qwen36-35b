@@ -113,7 +113,7 @@ Until an independent DGX Spark owner tests the pinned release binary outside the
 
 ### 1. Build from Pinned `omega-mv`
 ```sh
-git clone https://interplane.io/drakestapleton/omega-mv.git ../omega-mv
+git clone https://github.com/drakestapleton/omega-mv.git ../omega-mv
 git -C ../omega-mv checkout c30af19e98561037e8cb1445035fef948951699a
 
 sh scripts/build.sh
